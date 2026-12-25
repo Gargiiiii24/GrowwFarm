@@ -1,0 +1,104 @@
+@font-face{font-family:DM;src:url(assets/DMSans_400Regular.ttf)}
+@font-face{font-family:DM;src:url(assets/DMSans_700Bold.ttf);font-weight:700}
+@font-face{font-family:Fraunces;src:url(assets/Fraunces_400Regular.ttf)}
+@font-face{font-family:Fraunces;src:url(assets/Fraunces_400Regular_Italic.ttf);font-style:italic}
+:root { --paper:#fcf9ef; --ink:#173f30; --lime:#e1ef9e; --edge:6vw }
+body { margin:0; color:var(--ink); background:var(--paper); font-family:DM,Arial,sans-serif }
+a { color:inherit; text-decoration:none }
+header,nav,footer,.brand,.action { display:flex; align-items:center }
+header,footer { justify-content:space-between; padding:0 var(--edge); height:84px }
+header { position:sticky; top:0; z-index:10; background:var(--paper) }
+.brand { z-index:6; position:relative; font:700 30px DM,Arial,sans-serif; letter-spacing:-1.5px; gap:10px; white-space:nowrap }
+.sprout { width:33px; height:32px; position:relative; display:block }
+.sprout::before,.sprout::after { content:""; position:absolute; background:#366e37; border-radius:100% 0; width:17px; height:27px; right:0; top:0 }
+.sprout::after { transform:scaleX(-1); left:0; top:9px; width:15px; height:20px; background:#89a441 }
+#curtain { display:none; position:fixed; inset:0; z-index:5; background:radial-gradient(ellipse,#fffef8,#f4efd9) }
+nav { gap:clamp(16px,3vw,52px); font-size:15px }
+nav a:hover,footer a:hover { text-decoration:underline; text-underline-offset:6px }
+#menu { display:none }
+.action { width:fit-content; padding:13px 24px; gap:25px; border-radius:50px; background:var(--lime); font-weight:700; color:var(--ink); transition:transform .25s }
+.action span { font:22px Arial }
+.action:hover { transform:translateY(-3px) }
+.dark { background:var(--ink); color:white; font-size:14px; padding:10px 20px; gap:18px }
+.hero { min-height:clamp(530px,44vw,800px); display:flex; align-items:center; padding:5vw var(--edge); color:white;
+ background:linear-gradient(90deg,rgba(5,30,17,.74),rgba(7,31,17,.37) 40%,transparent 71%),url(assets/fields.webp) center/cover }
+.eyebrow { display:flex; gap:14px; align-items:center; text-transform:uppercase; letter-spacing:2.4px; font-size:12px; font-weight:700 }
+.eyebrow::before { content:""; width:40px; height:1px; background:var(--lime) }
+h1,h2 { font-family:Fraunces,Georgia,serif; font-weight:400; letter-spacing:-.045em }
+h1 { font-size:clamp(68px,7.4vw,132px); line-height:1.01; margin:24px 0 }
+h1 em { color:#f2f5bb }
+.intro { font-size:clamp(17px,1.35vw,22px); max-width:430px; margin-bottom:30px }
+#services,#book { padding:clamp(48px,5vw,92px) var(--edge) }
+h2 { font-size:clamp(36px,3.8vw,74px) }
+h2 em { color:#55763d }
+#services h2 { text-align:center }
+.choices { display:grid; grid-template-columns:repeat(3,1fr); gap:3vw; margin-top:44px }
+.choices a { position:relative; padding:22px 34px 22px 0; border-top:1px solid #a6b59b; color:#526553 }
+.choices strong { display:block; color:var(--ink); font:clamp(22px,2vw,34px) Fraunces; margin-bottom:8px }
+.choices a::after { content:'↗'; position:absolute; top:18px; right:0; font:28px Arial; transition:transform .25s }
+.choices a:hover::after { transform:translate(3px,-4px) }
+#book { background:#e8eedb }
+.form-select,.form-control { margin-top:8px; padding:14px; border-color:#bdc9af }
+output { display:block; font-size:30px; font-weight:bold; padding-top:10px }
+footer { border-top:1px solid #cbd7be }
+@media(max-width:1080px){
+  header {height:72px; gap:14px}
+  .brand {font-size:25px; gap:5px}
+  .sprout {transform:scale(.8)}
+  .dark {margin-left:auto; padding:10px 14px}
+  .dark span,nav {display:none}
+  #menu {display:block; border:0; padding:0; color:inherit; background:none; font-size:24px}
+  nav.open {display:flex; position:absolute; inset:100% 0 auto; background:var(--paper); padding:20px var(--edge) 30px; flex-direction:column; align-items:start; z-index:3}
+  .choices {grid-template-columns:1fr; gap:0}
+  .hero {background-position:60% center}
+  .intro {max-width:340px}
+}
+@media(max-width:640px){
+  :root {--edge:5vw}
+  .hero {align-items:start; min-height:665px; padding-top:48px;
+    background:linear-gradient(#143a29 0%,#143a29 40%,rgba(20,58,41,.92) 44%,transparent 68%),url(assets/fields.webp) 91% bottom / auto 60% no-repeat,#143a29}
+  h1 {font-size:clamp(42px,12vw,68px); margin:18px 0}
+  .eyebrow {font-size:10px;letter-spacing:1.5px}
+  .intro {font-size:16px; margin-bottom:20px}
+  .action {font-size:14px}
+  .dark {font-size:12px; white-space:nowrap}
+  .brand {font-size:22px}
+  header {gap:10px}
+}
+@media(prefers-reduced-motion:reduce){ html {scroll-behavior:auto} * {transition:none!important} }
+
+/* Keep navigation visible above all page views. */
+html {scroll-padding-top:95px}
+body {min-height:100svh;display:flex;flex-direction:column}
+main {flex:1}
+header {flex-shrink:0}
+.brand b {color:#647c37}
+.brand {letter-spacing:-.055em}
+nav {gap:2vw}
+nav a[aria-current] {text-decoration:underline;text-underline-offset:6px}
+.action {border:none;cursor:pointer}
+button.dark {margin-left:0}
+footer {gap:16px;flex-wrap:wrap;justify-content:start;font-size:14px}
+footer a:last-child {margin-left:auto}
+.starting {overflow:hidden}
+.starting #curtain {display:block;background:radial-gradient(ellipse,#fffaf0,#f1e5cf)}
+.starting .brand {visibility:hidden;pointer-events:none}
+.starting main,.starting nav,.starting footer,.starting header button,.starting header .action {visibility:hidden}
+.panel {padding:clamp(35px,5vw,90px) var(--edge)}
+.sheet,article {background:#fffdf7;border:1px solid #d9ddcc;border-radius:22px;padding:clamp(22px,4vw,46px);margin:20px auto}
+.sheet {max-width:850px}
+#account .sheet {max-width:540px}
+.sheet label {font-weight:700}
+.sheet input,.sheet select {font-weight:400}
+.sheet .action,article .action {margin:0;padding:14px 24px}
+.summary {background:#eef2de;padding:20px;border-radius:15px;margin:24px 0}
+article {overflow-wrap:anywhere}
+article h3 {font:28px Fraunces}
+article .tools {display:flex;flex-wrap:wrap;gap:12px}
+.status {color:#526634;font-weight:bold;margin-bottom:6px}
+#notice {background:#e1efbf;padding:14px var(--edge)}
+#jobError {color:#963a25}
+#resume {padding:16px;background:#fff1cd;border-radius:10px}
+@media(max-width:1080px){nav.open {gap:22px}}
+@media(max-width:480px){header .action {padding:10px}.brand {font-size:20px}header{gap:6px}.sprout {width:32px}}
+@media(max-width:355px){header .sprout{display:none}}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Groww Farm</title>
+  <link rel="stylesheet" href="/static/assets/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/script.js"></script>
+</head>
+<body>
+  <script>document.body.classList.add('starting')</script>
+  <header>
+    <div id="curtain" aria-hidden="true"></div>
+    <a class="brand" href="#home" aria-label="Groww Farm home">
+      <span class="sprout" aria-hidden="true"></span><span>Groww <b>Farm</b></span>
+    </a>
+    <nav id="links" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#equipment">Equipment</a>
+      <a href="#workers">Hire workers</a>
+      <a href="#services">Services</a>
+      <a href="#bookings">My bookings</a>
+    </nav>
+    <a class="action dark" id="profileLink" href="#account">Sign in <span>↗</span></a>
+    <button id="menu" aria-label="Toggle menu" aria-controls="links" aria-expanded="false">☰</button>
+  </header>
+  <main>
+    <div id="notice" role="status" hidden></div>
+    <div id="home" class="view">
+      <section class="hero">
+        <div class="copy">
+          <p class="eyebrow">Farm services in Maharashtra</p>
+          <h1>Grow better.<br><em>Grow together.</em></h1>
+          <p class="intro">Rent a tractor, hire a local crew or plan your next harvest, all in one place.</p>
+          <a class="action" href="#choices">Explore services <span>↓</span></a>
+        </div>
+      </section>
+      <section class="panel" id="choices">
+        <h2 class="text-center">What does your farm <em>need?</em></h2>
+        <div class="choices">
+          <a href="#equipment"><strong>Rent equipment</strong>Tractors, tillers and harvesters</a>
+          <a href="#workers"><strong>Hire workers</strong>Choose your crew size and hours</a>
+          <a href="#services"><strong>Book field services</strong>Ploughing, sowing and harvesting</a>
+        </div>
+      </section>
+    </div>
+    <section class="view" id="book" hidden>
+      <form id="jobForm" class="sheet">
+        <h2 id="jobTitle"></h2>
+        <p id="resume" hidden></p>
+        <div class="row g-3">
+          <label class="col-sm-6">Select service<select class="form-select" id="job" required></select></label>
+          <label class="col-sm-6">Village<input class="form-control" id="village" maxlength="60" required pattern=".*\S.*"></label>
+          <label class="col-sm-6">Date<input class="form-control" id="day" type="date" required></label>
+          <label class="col-sm-6">Start time<input class="form-control" id="time" type="time" value="08:00" required></label>
+          <label class="col-sm-6"><span id="unit"></span><input class="form-control" id="quantity" type="number" min="0.5" step="0.5" value="4" required></label>
+          <label class="col-sm-6" id="crewLabel">Workers<input class="form-control" id="crew" type="number" min="1" max="100" step="1" value="2" required></label>
+        </div>
+        <div class="summary">Estimated cost<output id="price" aria-live="polite"></output><span id="rate"></span></div>
+        <p id="jobError" role="alert"></p>
+        <button class="action dark">Confirm booking ↗</button>
+        <p class="small mt-3 mb-0">Sample rates · Indian Standard Time · Practice bookings only.</p>
+      </form>
+    </section>
+    <section class="panel view" id="account" hidden>
+      <div class="sheet">
+        <h2>Farmer profile</h2>
+        <p></p>
+        <form id="signIn" class="mb-4">
+          <label class="w-100">Email<input id="loginEmail" type="email" autocomplete="username" class="form-control" required></label>
+          <label class="w-100 mt-3">Password<input id="loginPassword" type="password" autocomplete="current-password" class="form-control" required></label>
+          <button class="action dark mt-3">Sign in</button>
+        </form>
+        <form id="register">
+          <h3>Create an account</h3>
+          <label class="w-100">Email<input id="email" type="email" autocomplete="email" class="form-control" required></label>
+          <label class="w-100 my-3">Password (8+ characters)<input id="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" class="form-control" required></label>
+          <label class="w-100">Your name<input id="farmer" class="form-control" maxlength="40" required pattern=".*\S.*"></label>
+          <label class="w-100 mt-3">Village<input id="place" class="form-control" maxlength="60" required pattern=".*\S.*"></label>
+          <button class="action dark mt-4">Create profile</button>
+        </form>
+        <button id="logout" class="action dark mt-3" hidden>Sign out</button>
+      </div>
+    </section>
+    <section class="view panel" id="history" hidden>
+      <h2 id="historyTitle"></h2>
+      <p id="stats"></p>
+      <div id="records"></div>
+      <a href="#choices" class="action">Explore services ↗</a>
+    </section>
+  </main>
+  <footer><a href="#home">Groww Farm</a><a id="adminLink" hidden href="#admin">Admin</a><a href="#account">Profile</a></footer>
+</body>
+</html>
